@@ -1,70 +1,58 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Étude des caractéristiques des pistes des aéroports du monde
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Auteur :** Donna TOUNKARA  
+**Cours :** Statistiques exploratoires  
+**Jeu de données :** [OurAirports](catalogue/aeroports/FICHE.md)
 
-# Titre de votre projet
+## Questions de départ
 
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
-
-## Question
-
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+- Les aéroports qui proposent des vols réguliers ont-ils des pistes plus longues que les autres ?
+- Les pistes les plus longues sont-elles aussi les plus larges ?
+- Les pistes des aéroports qui proposent des vols réguliers sont-elles plus souvent éclairées ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Les données proviennent de la base collaborative OurAirports, disponible dans le domaine public.
+
+Le fichier initial contient 72 750 observations et 14 variables. Après la préparation des données, j'ai retenu 48 060 aéroports.
 
 ## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/donn-tkr/stats-exploratoires-tounkara.git
+cd stats-exploratoires-tounkara
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
 
-Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
+Redémarrer ensuite le noyau et exécuter toutes les cellules.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+- Les aéroports proposant des vols réguliers ont une longueur moyenne de piste de 2 291,67 m, contre 1 021,61 m pour les autres.
+- La longueur et la largeur des pistes présentent une corrélation positive, mais relativement faible (Pearson = 0,315).
+- Parmi les observations renseignées, 73,4 % des aéroports proposant des vols réguliers ont leur plus longue piste éclairée, contre 20,8 % pour les autres.
 
-1. 
-2. 
-3. 
+![Éclairage des pistes selon les vols réguliers](figures/eclairage_vols_reguliers.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+Le graphique montre que les pistes éclairées sont nettement plus fréquentes dans les aéroports proposant des vols réguliers.
 
 ## Limites
 
-- 
-- 
+- Les nombreuses valeurs manquantes réduisent le nombre d'observations exploitables.
+- Le mode de collecte collaboratif ne garantit pas la représentativité des données.
+- Le type d'aéroport peut expliquer une partie des différences observées.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+Projet réalisé individuellement.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+J'ai utilisé ChatGPT pour approfondir certaines notions statistiques, adapter le code et m'aider à formuler mes interprétations.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- [OurAirports – Données extraites le 15/12/2026](https://github.com/davidmegginson/ourairports-data)
+- Support de cours de statistiques exploratoires, Thiago Lefebure.
+- Notebook et exemples de code fournis par l'enseignant.
